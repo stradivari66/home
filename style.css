@@ -232,12 +232,59 @@ h2 {
 
 .nav > a.active::after {
     transform: scaleX(1);
+    /* При открытии страницы вырастает из центра (правило в начале страниц) */
+    animation: underline-in 0.7s var(--ease) 0.15s both;
+}
+
+@keyframes underline-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes underline-out {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* Уходим на другую страницу — подчёркивание сжимается к центру */
+.page-leaving .nav > a.active::after {
+    animation: underline-out 0.26s ease-in both;
+}
+
+/* «Контакты»: вместо подчёркивания — точка. Проступает при наведении
+   и загорается, когда блок контактов на экране (класс ставит script.js) */
+.nav > a.nav-contacts::after {
+    left: 50%;
+    right: auto;
+    bottom: -3px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0.55;
+    transition: transform 0.45s var(--ease), opacity 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.nav > a.nav-contacts:hover::after {
+    transform: scale(0.8);
+}
+
+.nav > a.nav-contacts.in-view {
+    color: var(--heading);
+}
+
+.nav > a.nav-contacts.in-view::after {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 6px 1px rgba(201, 162, 94, 0.75);
 }
 
 .header-phone {
     font-weight: 600;
     color: var(--heading);
     white-space: nowrap;
+    transition: color 0.3s var(--ease);
 }
 
 .header-phone:hover {
@@ -370,11 +417,12 @@ h2 {
 }
 
 .page-header h1 {
-    margin-bottom: 8px;
+    margin-bottom: 14px;
 }
 
 .page-header .lead {
     margin-bottom: 0;
+    max-width: 720px;
 }
 
 /* ===== Секции ===== */
@@ -496,15 +544,20 @@ h2 {
     color: var(--accent);
 }
 
-/* ===== Страница «О мастере» ===== */
+/* ===== Страница «О себе» ===== */
 
 .about-text {
     max-width: 720px;
     font-size: 1.1rem;
 }
 
-.about-text p + p {
+.about-text p + p,
+.about-text h2 + p {
     margin-top: 1.2em;
+}
+
+.about-text p + h2 {
+    margin-top: 2em;
 }
 
 /* ===== Галерея ===== */
@@ -783,7 +836,7 @@ h2 {
     }
 
     .wrap {
-        padding: 0 16px;
+        padding: 0 20px;
     }
 
     /* Шапка: логотип по центру, меню прячется в кнопку */
@@ -913,6 +966,12 @@ h2 {
 
     .gallery-hint {
         display: none;
+    }
+
+    /* Длинный текст по центру читать тяжело: заголовки остаются
+       по центру, абзацы — по левому краю */
+    .about-text p {
+        text-align: left;
     }
 
     .about-text {
@@ -1058,6 +1117,15 @@ h2 {
 .js .reveal.visible {
     opacity: 1;
     transform: none;
+}
+
+/* Переход на другую страницу: содержимое мягко гаснет, шапка остаётся
+   (класс ставит script.js перед переходом) */
+.page-leaving main,
+.page-leaving .site-footer {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.28s ease-in, transform 0.28s ease-in;
 }
 
 /* Кнопки */
@@ -1426,7 +1494,7 @@ h2 {
         color: var(--muted);
         opacity: 0;
         transform: translateY(-10px);
-        transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), color 0.3s var(--ease);
+        transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), color 0.3s var(--ease);
     }
 
     /* Подчёркивание не нужно — текущую страницу выделяет цвет */

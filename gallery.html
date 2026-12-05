@@ -46,6 +46,14 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Шапка проявляется только при первом заходе на сайт. При переходе
+      // между страницами она стоит на месте, иначе меню «мигает»
+      try {
+        if (sessionStorage.getItem('stradivari-seen')) document.documentElement.classList.add('return-visit');
+        sessionStorage.setItem('stradivari-seen', '1');
+      } catch (e) {}
+    </script>
     <title>Галерея - Stradivari</title>
     <meta name="description" content="Работы мастерской Stradivari до и после ремонта: гитары, скрипка, смычок, аккордеон.">
     <link rel="canonical" href="https://stradivari66.github.io/home/gallery.html">
@@ -89,7 +97,8 @@
         .nav { display: flex; gap: 28px; margin-left: auto; font-size: 0.95rem; }
         .nav > a { position: relative; color: var(--muted); padding: 6px 0; white-space: nowrap; }
         .nav > a.active { color: var(--heading); }
-        .nav > a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); }
+        @keyframes underline-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .nav > a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); animation: underline-in 0.7s var(--ease) 0.15s both; }
         .header-phone { font-weight: 600; color: var(--heading); white-space: nowrap; }
         .menu-toggle { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; background: none; border: 1px solid var(--line-strong); border-radius: var(--radius); }
         .menu-toggle span { width: 20px; height: 2px; background: var(--heading); }
@@ -103,8 +112,8 @@
         .btn-primary { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
         .btn-secondary { border: 1px solid var(--line-strong); color: var(--heading); }
         .page-header { padding: 64px 0 48px; }
-        .page-header h1 { margin-bottom: 8px; }
-        .page-header .lead { margin-bottom: 0; }
+        .page-header h1 { margin-bottom: 14px; }
+        .page-header .lead { margin-bottom: 0; max-width: 720px; }
         @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
         @keyframes settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
         .hero-text > *, .page-header .wrap > * { animation: rise 0.9s var(--ease) both; }
@@ -121,7 +130,8 @@
         /* Порядок появления: шапка, затем (когда загрузятся шрифты) текст, затем всё остальное */
         @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
         .logo, .nav, .header-phone { animation: fade-in 0.6s var(--ease) both; }
-        .fonts-wait .logo, .fonts-wait .nav, .fonts-wait .header-phone,
+        .return-visit .logo, .return-visit .nav, .return-visit .header-phone { animation: none; }
+        .fonts-wait .logo, .fonts-wait .nav, .fonts-wait .header-phone, .fonts-wait .nav > a.active::after,
         .fonts-wait .hero-text > *, .fonts-wait .page-header .wrap > *,
         .fonts-wait .hero-image, .fonts-wait .hero-image img { animation-play-state: paused; }
         .fonts-wait main > :not(:first-child), .fonts-wait .site-footer { visibility: hidden; }
@@ -136,7 +146,7 @@
         }
         @media (max-width: 640px) {
             body { font-size: 16px; }
-            .wrap { padding: 0 16px; }
+            .wrap { padding: 0 20px; }
             .header-inner { position: relative; justify-content: center; min-height: 60px; padding: 10px 64px; }
             .logo { font-size: 1.25rem; text-align: center; }
             .logo span, .header-phone, .eyebrow, .gallery-hint { display: none; }
@@ -181,9 +191,9 @@
             <a class="logo" href="index.html">STRADIVARI<span>мастерская музыкальных инструментов</span></a>
             <nav class="nav" id="site-nav" aria-label="Основное меню">
                 <a href="index.html">Главная</a>
-                <a href="about.html">О мастере</a>
+                <a href="about.html">О себе</a>
                 <a href="gallery.html" class="active" aria-current="page">Галерея</a>
-                <a href="index.html#contacts">Контакты</a>
+                <a href="index.html#contacts" class="nav-contacts">Контакты</a>
             </nav>
             <a class="header-phone" href="tel:+79120319010">+7 912 031-90-10</a>
             <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
@@ -227,7 +237,7 @@
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <span>© 2026 Stradivari</span>
-            <span>Сайт сделал <a class="footer-credit" href="https://slava-gusak.ru/music/" target="_blank" rel="noopener">Slava_Gusak</a></span>
+            <span>Сайт сделал <a class="footer-credit" href="https://slava-gusak.ru/" target="_blank" rel="noopener">Slava_Gusak</a></span>
         </div>
     </footer>
 

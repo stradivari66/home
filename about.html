@@ -14,15 +14,23 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>О мастере - Stradivari</title>
-    <meta name="description" content="О мастере мастерской Stradivari: ремонт и реставрация струнных музыкальных инструментов.">
+    <script>
+      // Шапка проявляется только при первом заходе на сайт. При переходе
+      // между страницами она стоит на месте, иначе меню «мигает»
+      try {
+        if (sessionStorage.getItem('stradivari-seen')) document.documentElement.classList.add('return-visit');
+        sessionStorage.setItem('stradivari-seen', '1');
+      } catch (e) {}
+    </script>
+    <title>О себе - Stradivari</title>
+    <meta name="description" content="Виктор Гусак о себе и мастерской Stradivari: ремонт и реставрация струнных музыкальных инструментов.">
     <link rel="canonical" href="https://stradivari66.github.io/home/about.html">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Stradivari">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:title" content="О мастере - Stradivari">
-    <meta property="og:description" content="О мастере мастерской Stradivari: ремонт и реставрация струнных музыкальных инструментов.">
+    <meta property="og:title" content="О себе - Stradivari">
+    <meta property="og:description" content="Виктор Гусак о себе и мастерской Stradivari: ремонт и реставрация струнных музыкальных инструментов.">
     <meta property="og:url" content="https://stradivari66.github.io/home/about.html">
     <meta property="og:image" content="https://stradivari66.github.io/home/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -57,7 +65,8 @@
         .nav { display: flex; gap: 28px; margin-left: auto; font-size: 0.95rem; }
         .nav > a { position: relative; color: var(--muted); padding: 6px 0; white-space: nowrap; }
         .nav > a.active { color: var(--heading); }
-        .nav > a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); }
+        @keyframes underline-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .nav > a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); animation: underline-in 0.7s var(--ease) 0.15s both; }
         .header-phone { font-weight: 600; color: var(--heading); white-space: nowrap; }
         .menu-toggle { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; background: none; border: 1px solid var(--line-strong); border-radius: var(--radius); }
         .menu-toggle span { width: 20px; height: 2px; background: var(--heading); }
@@ -71,8 +80,8 @@
         .btn-primary { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
         .btn-secondary { border: 1px solid var(--line-strong); color: var(--heading); }
         .page-header { padding: 64px 0 48px; }
-        .page-header h1 { margin-bottom: 8px; }
-        .page-header .lead { margin-bottom: 0; }
+        .page-header h1 { margin-bottom: 14px; }
+        .page-header .lead { margin-bottom: 0; max-width: 720px; }
         @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
         @keyframes settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
         .hero-text > *, .page-header .wrap > * { animation: rise 0.9s var(--ease) both; }
@@ -89,7 +98,8 @@
         /* Порядок появления: шапка, затем (когда загрузятся шрифты) текст, затем всё остальное */
         @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
         .logo, .nav, .header-phone { animation: fade-in 0.6s var(--ease) both; }
-        .fonts-wait .logo, .fonts-wait .nav, .fonts-wait .header-phone,
+        .return-visit .logo, .return-visit .nav, .return-visit .header-phone { animation: none; }
+        .fonts-wait .logo, .fonts-wait .nav, .fonts-wait .header-phone, .fonts-wait .nav > a.active::after,
         .fonts-wait .hero-text > *, .fonts-wait .page-header .wrap > *,
         .fonts-wait .hero-image, .fonts-wait .hero-image img { animation-play-state: paused; }
         .fonts-wait main > :not(:first-child), .fonts-wait .site-footer { visibility: hidden; }
@@ -104,7 +114,7 @@
         }
         @media (max-width: 640px) {
             body { font-size: 16px; }
-            .wrap { padding: 0 16px; }
+            .wrap { padding: 0 20px; }
             .header-inner { position: relative; justify-content: center; min-height: 60px; padding: 10px 64px; }
             .logo { font-size: 1.25rem; text-align: center; }
             .logo span, .header-phone, .eyebrow, .gallery-hint { display: none; }
@@ -149,9 +159,9 @@
             <a class="logo" href="index.html">STRADIVARI<span>мастерская музыкальных инструментов</span></a>
             <nav class="nav" id="site-nav" aria-label="Основное меню">
                 <a href="index.html">Главная</a>
-                <a href="about.html" class="active" aria-current="page">О мастере</a>
+                <a href="about.html" class="active" aria-current="page">О себе</a>
                 <a href="gallery.html">Галерея</a>
-                <a href="index.html#contacts">Контакты</a>
+                <a href="index.html#contacts" class="nav-contacts">Контакты</a>
             </nav>
             <a class="header-phone" href="tel:+79120319010">+7 912 031-90-10</a>
             <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
@@ -165,17 +175,28 @@
     <main>
         <section class="page-header">
             <div class="wrap">
-                <h1>О мастере</h1>
-                <p class="lead">Виктор — мастер по ремонту и реставрации музыкальных инструментов.</p>
+                <h1>О себе</h1>
+                <p class="lead">Меня зовут Виктор Гусак. Я профессиональный музыкант: аккордеонист, дирижёр, владею несколькими инструментами. Лауреат многих Всероссийских и Международных конкурсов и фестивалей.</p>
             </div>
         </section>
 
         <section class="section">
             <div class="wrap">
                 <div class="about-text">
-                    <!-- Здесь будет рассказ о мастере: опыт, с какими инструментами работает, подход к ремонту -->
-                    <p>Раздел скоро будет дополнен.</p>
-                </div>
+                    <h2>Мастерская "Stradivari"</h2>
+                    <p>Многолетний опыт сцены помогает мне в работе мастера: так как владея игрой на различных уровнях на аккордеоне, баяне, гитаре классической, домре альт, прима, бас, бас-гитаре, контрабасе скрипичном, фортепиано и некоторых духовых (дудук, губная гармошка, окарина, жалейка), я знаю инструмент не только снаружи, но и изнутри. Периодические проблемы, необходимость в ремонте и интерес к "природе" строения инструмента переросли в профессиональную деятельность.</p>
+                    <p>Серьезно ремонтами занялся с 2005 года, будучи студентом Магнитогорской Государственной консерватории.</p>
+                    <p>В мастерской выполняется ремонт, реставрация и настройка:<br>
+                    — баянов, аккордеонов, гармоней;<br>
+                    — гитар, электрогитар, домр, балалаек, мандолин;<br>
+                    — скрипок, альтов, виолончелей, контрабасов;<br>
+                    а также вставка волоса в смычки!!!</p>
+                    <p>Особый интерес к работе вызывают самые сложные случаи ремонта, казалось бы, восстановлению не подлежащие.</p>
+                    <p>Ремонт музыкального инструмента требует не меньшего мастерства, чем его изготовление, поэтому к каждой работе я подхожу очень тщательно.</p>
+                    <p>Гарантия на все виды работ!</p>
+                    <p>Выезд на дом возможен, по договоренности.</p>
+                    <p>Оплата наличными и по безналичному расчёту ОГРНИП 315662300000256.</p>
+                    <p>г. Нижний Тагил, проспект Ленина, дом 44, квартира 17.</p>                </div>
             </div>
         </section>
 
@@ -197,7 +218,7 @@
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <span>© 2026 Stradivari</span>
-            <span>Сайт сделал <a class="footer-credit" href="https://slava-gusak.ru/music/" target="_blank" rel="noopener">Slava_Gusak</a></span>
+            <span>Сайт сделал <a class="footer-credit" href="https://slava-gusak.ru/" target="_blank" rel="noopener">Slava_Gusak</a></span>
         </div>
     </footer>
     <!-- Плавающая кнопка звонка (только на телефонах) -->

@@ -21,12 +21,14 @@ if ('IntersectionObserver' in window && !reduceMotion) {
     document.documentElement.classList.add('js');
 
     const targets = document.querySelectorAll(
-        '.section h2, .section-lead, .card, .works-grid a, .gallery-item, .contact-list, .about-text, .gallery-more, .more'
+        '.section h2, .section-lead, .card, .works-grid a, .gallery-item, .contact-list, .about-text > p, .gallery-more, .more'
     );
 
     targets.forEach((el) => {
         el.classList.add('reveal');
         // Соседи в сетке появляются «волной», по 4 в ряд
+        // (абзацы текста — без задержки, иначе при прокрутке они запаздывают)
+        if (el.matches('.about-text > p')) return;
         const position = Array.from(el.parentElement.children).indexOf(el) % 4;
         if (position > 0) el.style.transitionDelay = (position * 90) + 'ms';
     });
@@ -246,4 +248,58 @@ if (lightbox) {
         // Возвращаем фокус на фото, с которого открыли
         items[current].focus();
     });
+}
+
+// ===== Переходы по ссылкам сайта =====
+// Ссылка на ту же страницу (например, «Главная», когда ты уже на главной) —
+// страница не перезагружается, а плавно прокручивается в начало.
+// Перед уходом на другую страницу содержимое мягко гаснет,
+// а новая страница затем появляется своей анимацией — без резкой смены
+
+// «/home/» и «/home/index.html» — одна и та же страница
+const pagePath = (path) => path.replace(/index\.html$/, '');
+
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link || e.defaultPrevented || e.button !== 0) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('download')) return;
+
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+
+    if (pagePath(url.pathname) === pagePath(location.pathname) && url.search === location.search) {
+        // Ссылка на место на этой же странице (#contacts) — браузер прокрутит сам
+        if (url.hash) return;
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        // Убираем из адреса «#contacts», если он там был
+        if (location.hash) history.replaceState(null, '', url.pathname + url.search);
+        return;
+    }
+
+    if (reduceMotion) return;
+    e.preventDefault();
+    document.documentElement.classList.add('page-leaving');
+    setTimeout(() => { location.href = url.href; }, 260);
+});
+
+// Возврат кнопкой «Назад»: браузер может показать страницу из памяти
+// в погасшем виде — возвращаем её
+window.addEventListener('pageshow', () => {
+    document.documentElement.classList.remove('page-leaving');
+});
+
+// ===== Точка у пункта «Контакты» =====
+// Загорается, когда блок контактов поднялся хотя бы до нижней трети экрана
+
+const contactsLink = document.querySelector('.nav-contacts');
+const contactsBlock = document.querySelector('.contacts-inner');
+
+if (contactsLink && contactsBlock && 'IntersectionObserver' in window) {
+    const section = contactsBlock.closest('section') || contactsBlock;
+    new IntersectionObserver(([entry]) => {
+        contactsLink.classList.toggle('in-view', entry.isIntersecting);
+    }, { rootMargin: '0px 0px -33% 0px' }).observe(section);
 }
