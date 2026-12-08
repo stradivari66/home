@@ -123,6 +123,14 @@
         .hero-image::before { content: ''; position: absolute; inset: 0; background: var(--ph, none) center 75% / cover no-repeat; filter: blur(14px); transform: scale(1.15); }
         .hero-image img { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 75%; border-radius: var(--radius); animation: settle 1.6s var(--ease) 0.2s both; }
         .img-fx .hero-image img:not(.ready) { opacity: 0; animation-play-state: paused; }
+        /* Фото в заголовке «О себе» (копия правил из style.css) */
+        .about-photo { position: relative; background: var(--alt-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+        .about-photo::before { content: ''; position: absolute; inset: 0; background: var(--ph, none) center / cover no-repeat; filter: blur(14px); transform: scale(1.15); }
+        .about-photo img { position: relative; width: 100%; height: auto; }
+        .img-fx .about-photo img:not(.ready) { opacity: 0; }
+        .about-header-inner { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+        @media (max-width: 900px) { .about-header-inner { grid-template-columns: 1fr 220px; gap: 32px; } }
+        @media (max-width: 640px) { .about-header-inner { grid-template-columns: 1fr; gap: 28px; } .about-header-inner .about-photo { width: 100%; max-width: 260px; margin: 0 auto; } .about-header-inner .about-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; } }
         /* Остальная часть страницы появится, когда загрузится style.css */
         main > :not(:first-child), .site-footer { visibility: hidden; }
         .call-fab { display: none; }
@@ -205,14 +213,17 @@
 
     <main>
         <section class="page-header">
-            <div class="wrap">
-                <h1>О себе</h1>
-                <p class="lead">Меня зовут Виктор Гусак. Я профессиональный музыкант: аккордеонист, дирижёр, владею несколькими инструментами. Лауреат многих Всероссийских и Международных конкурсов и фестивалей.</p>
+            <div class="wrap about-header-inner">
+                <div>
+                    <h1>О себе</h1>
+                    <p class="lead">Меня зовут Виктор Гусак. Я профессиональный музыкант: аккордеонист, дирижёр, владею несколькими инструментами. Лауреат многих Всероссийских и Международных конкурсов и фестивалей.</p>
+                </div>
+                <div class="about-photo" style="--ph: url(data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBgCdASoVACAAPrVKnkmnJCKhMAgA4BaJZQCdMwN/dnbAd5/RFYErM5pCwbmD92F4N8OBtaPXlCgA/q6lBz8s6ZCd88+0xGhDArVFdvZ13VKKm26DFQ7j5jVOqxxItbW6N6RzrXB+OmASPxMoofA9CCAu4H11xy8umbcbhdroc4PK1Ovwfzks90wdv+kYuC/K1fYmmGX4ugFB6rE/bmx6FR+Q+HrQbeiTlkpPB97SJnugVj0zQYiAjJw6dTH0B5ixclIkE1A0T9FsLNKuxw4MJ2tTcQvInRH2Mjw2gAA=)"><img src="images/about.webp" alt="Виктор Гусак с аккордеоном" width="821" height="1230" fetchpriority="high"></div>
             </div>
         </section>
 
         <section class="section">
-            <div class="wrap about-layout">
+            <div class="wrap">
                 <div class="about-text">
                     <h2>Мастерская "Stradivari"</h2>
                     <p>Многолетний опыт сцены помогает мне в работе мастера: так как владея игрой на различных уровнях на аккордеоне, баяне, гитаре классической, домре альт, прима, бас, бас-гитаре, контрабасе скрипичном, фортепиано и некоторых духовых (дудук, губная гармошка, окарина, жалейка), я знаю инструмент не только снаружи, но и изнутри. Периодические проблемы, необходимость в ремонте и интерес к "природе" строения инструмента переросли в профессиональную деятельность.</p>
@@ -229,7 +240,6 @@
                     <p>ОГРНИП 315662300000256.</p>
                     <p>г. Нижний Тагил, проспект Ленина, дом 44.</p>
                 </div>
-                <div class="about-photo" style="--ph: url(data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBgCdASoVACAAPrVKnkmnJCKhMAgA4BaJZQCdMwN/dnbAd5/RFYErM5pCwbmD92F4N8OBtaPXlCgA/q6lBz8s6ZCd88+0xGhDArVFdvZ13VKKm26DFQ7j5jVOqxxItbW6N6RzrXB+OmASPxMoofA9CCAu4H11xy8umbcbhdroc4PK1Ovwfzks90wdv+kYuC/K1fYmmGX4ugFB6rE/bmx6FR+Q+HrQbeiTlkpPB97SJnugVj0zQYiAjJw6dTH0B5ixclIkE1A0T9FsLNKuxw4MJ2tTcQvInRH2Mjw2gAA=)"><img src="images/about.webp" alt="Виктор Гусак с аккордеоном" width="821" height="1230" loading="lazy"></div>
             </div>
         </section>
 
