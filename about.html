@@ -42,6 +42,37 @@
     <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // Фото показываем только целиком: пока оно грузится, видна размытая копия.
+      // Фото проявляются строго по порядку на странице, одно за другим
+      document.documentElement.classList.add('img-fx');
+      (function () {
+        var queue = { fxNext: 0 }, root = document.documentElement;
+        function reveal() {
+          // Пока страница не показана (ждём стили и шрифты), фото не проявляем — иначе анимацию никто не увидит
+          if (!root.classList.contains('css-ready') || root.classList.contains('fonts-wait')) return;
+          var imgs = document.querySelectorAll('.about-photo img');
+          for (var k = 0; k < imgs.length; k++) {
+            var img = imgs[k];
+            if (img.fxShown) continue;
+            if (!img.fxReady) return; // ждём, пока загрузится предыдущее
+            img.fxShown = true;
+            var now = Date.now(), at = Math.max(now, queue.fxNext);
+            queue.fxNext = at + 180;
+            setTimeout(function (el) { el.classList.add('ready'); }, at - now, img);
+          }
+        }
+        function ready(e) {
+          var img = e.target;
+          if (img.tagName !== 'IMG' || !img.closest('.about-photo')) return;
+          var done = function () { img.fxReady = true; reveal(); };
+          if (img.decode) img.decode().then(done, done); else done();
+        }
+        document.addEventListener('load', ready, true);
+        document.addEventListener('error', ready, true);
+        new MutationObserver(reveal).observe(root, { attributes: true, attributeFilter: ['class'] });
+      })();
+    </script>
     <style>
         /* Стили шапки и первого экрана — прямо в странице, чтобы они появились сразу,
            не дожидаясь style.css. Это копии правил из style.css: меняя там шапку
@@ -181,7 +212,7 @@
         </section>
 
         <section class="section">
-            <div class="wrap">
+            <div class="wrap about-layout">
                 <div class="about-text">
                     <h2>Мастерская "Stradivari"</h2>
                     <p>Многолетний опыт сцены помогает мне в работе мастера: так как владея игрой на различных уровнях на аккордеоне, баяне, гитаре классической, домре альт, прима, бас, бас-гитаре, контрабасе скрипичном, фортепиано и некоторых духовых (дудук, губная гармошка, окарина, жалейка), я знаю инструмент не только снаружи, но и изнутри. Периодические проблемы, необходимость в ремонте и интерес к "природе" строения инструмента переросли в профессиональную деятельность.</p>
@@ -198,6 +229,7 @@
                     <p>ОГРНИП 315662300000256.</p>
                     <p>г. Нижний Тагил, проспект Ленина, дом 44.</p>
                 </div>
+                <div class="about-photo" style="--ph: url(data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBgCdASoVACAAPrVKnkmnJCKhMAgA4BaJZQCdMwN/dnbAd5/RFYErM5pCwbmD92F4N8OBtaPXlCgA/q6lBz8s6ZCd88+0xGhDArVFdvZ13VKKm26DFQ7j5jVOqxxItbW6N6RzrXB+OmASPxMoofA9CCAu4H11xy8umbcbhdroc4PK1Ovwfzks90wdv+kYuC/K1fYmmGX4ugFB6rE/bmx6FR+Q+HrQbeiTlkpPB97SJnugVj0zQYiAjJw6dTH0B5ixclIkE1A0T9FsLNKuxw4MJ2tTcQvInRH2Mjw2gAA=)"><img src="images/about.webp" alt="Виктор Гусак с аккордеоном" width="821" height="1230" loading="lazy"></div>
             </div>
         </section>
 

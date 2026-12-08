@@ -1633,3 +1633,76 @@ h2 {
         right: 12px;
     }
 }
+
+/* ===== Фото на странице «О себе» ===== */
+
+.about-photo {
+    position: relative;
+    background: var(--alt-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Пока фото грузится, видна его размытая копия */
+.about-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ph, none) center / cover no-repeat;
+    filter: blur(14px);
+    transform: scale(1.15);
+}
+
+.about-photo img {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.about-photo img.ready {
+    transition: opacity 0.9s var(--ease), transform 1.6s var(--ease);
+}
+
+.img-fx .about-photo img:not(.ready) {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+/* Фото рядом с текстом, остаётся на виду при прокрутке */
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 340px;
+    justify-content: space-between;
+    gap: 64px;
+    align-items: start;
+}
+
+.about-layout .about-photo {
+    position: sticky;
+    top: 110px;
+}
+
+@media (max-width: 900px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-layout .about-photo {
+        position: relative;
+        top: auto;
+        order: -1;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-layout .about-photo img {
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+}
