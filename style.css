@@ -1696,11 +1696,4 @@ h2 {
         max-width: 260px;
         margin: 0 auto;
     }
-
-    /* На телефоне фото чуть ниже, чтобы не занимало весь экран */
-    .about-header-inner .about-photo img {
-        aspect-ratio: 4 / 5;
-        object-fit: cover;
-        object-position: center 20%;
-    }
 }
